@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.coverage
+data/raw/
+data/logs/
+data/evaluations/*.jsonl
+data/fallback_logs/*.jsonl
+.env
+.pytest_cache/
+.DS_Store
+*.egg-info/

@@ -1,0 +1,109 @@
+{
+  "allen-p": {
+    "kept": 300,
+    "filter_stats": {
+      "not_sent_folder": 3926,
+      "ok": 581,
+      "empty_after_stripping_quotes": 718,
+      "too_short": 88,
+      "duplicate": 704,
+      "auto_reply": 12,
+      "too_long": 18,
+      "other_sender": 14,
+      "foreign_sent_folder": 42
+    }
+  },
+  "beck-s": {
+    "kept": 300,
+    "filter_stats": {
+      "not_sent_folder": 436,
+      "ok": 895,
+      "auto_reply": 69,
+      "too_short": 40,
+      "empty_after_stripping_quotes": 37,
+      "other_sender": 118,
+      "too_long": 25,
+      "duplicate": 370
+    }
+  },
+  "love-p": {
+    "kept": 300,
+    "filter_stats": {
+      "not_sent_folder": 4179,
+      "too_short": 235,
+      "ok": 1083,
+      "empty_after_stripping_quotes": 458,
+      "auto_reply": 4,
+      "too_long": 6,
+      "pure_forward": 16,
+      "duplicate": 669,
+      "other_sender": 2
+    }
+  },
+  "shankman-j": {
+    "kept": 300,
+    "filter_stats": {
+      "not_sent_folder": 9360,
+      "empty_after_stripping_quotes": 58,
+      "ok": 761,
+      "pure_forward": 2,
+      "too_short": 282,
+      "auto_reply": 4,
+      "duplicate": 1
+    }
+  },
+  "white-s": {
+    "kept": 300,
+    "filter_stats": {
+      "not_sent_folder": 5729,
+      "ok": 362,
+      "empty_after_stripping_quotes": 138,
+      "too_short": 32,
+      "auto_reply": 10,
+      "duplicate": 1,
+      "pure_forward": 5,
+      "other_sender": 32
+    }
+  },
+  "mcconnell-m": {
+    "kept": 300,
+    "filter_stats": {
+      "not_sent_folder": 12494,
+      "ok": 739,
+      "too_short": 130,
+      "empty_after_stripping_quotes": 131,
+      "duplicate": 657,
+      "pure_forward": 4,
+      "too_long": 22,
+      "auto_reply": 7,
+      "other_sender": 104
+    }
+  },
+  "lenhart-m": {
+    "kept": 300,
+    "filter_stats": {
+      "not_sent_folder": 4659,
+      "ok": 2042,
+      "too_short": 469,
+      "empty_after_stripping_quotes": 386,
+      "other_sender": 3,
+      "duplicate": 1021,
+      "auto_reply": 4,
+      "pure_forward": 3
+    }
+  },
+  "arnold-j": {
+    "kept": 300,
+    "filter_stats": {
+      "not_sent_folder": 6876,
+      "empty_after_stripping_quotes": 500,
+      "too_short": 609,
+      "ok": 964,
+      "pure_forward": 6,
+      "too_long": 9,
+      "other_sender": 3,
+      "duplicate": 1102,
+      "auto_reply": 6
+    }
+  }
+}

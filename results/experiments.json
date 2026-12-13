@@ -1,0 +1,2078 @@
+[
+  {
+    "n": 1,
+    "change": "Baseline (spec defaults: threshold 0.75, weights 0.4/0.4/0.2; style k=8, abs(z)<=5, no topic neutralisation, >=2 body sentences; relevance anchors 0.15/0.55; 1 reflection)",
+    "reason": "Starting point",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.25932692924145406,
+      "style_mean_delivered": 0.545962756323715,
+      "style_min_delivered": 0.545962756323715,
+      "style_raw_mean_delivered": 0.545962756323715,
+      "style_share_above_0.90_delivered": 0.0,
+      "groundedness_mean_covered": 0.9930278460184733,
+      "groundedness_min_covered": 0.9163341522216797,
+      "groundedness_mean_all": 0.734894042039911,
+      "confidence_mean_covered": 0.9979151636362076,
+      "final_mean_covered": 0.6826499922344232,
+      "final_min_covered": 0.6346768575697614,
+      "covered_with_final_above_threshold": 0.08333333333333333,
+      "fallback_rate": 0.95,
+      "fallback_reasons": {
+        "low_confidence": 17,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.45,
+      "trigger_precision": 0.42105263157894735,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 11,
+        "fn_fallback": 0,
+        "tn_deliver": 1
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 24.005679157562554,
+      "latency_ms_p95": 31.321318441769108,
+      "latency_ms_max": 32.99779200460762,
+      "retrieval_ms_mean": 3.162591496948153,
+      "evaluation_ms_max": 7.103667012415826,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 1,
+          "fallback_rate": 0.75
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 0,
+          "fallback_rate": 1.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 0,
+          "fallback_rate": 1.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 0,
+          "fallback_rate": 1.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.9218565400843883
+    },
+    "after": null,
+    "keep": "-",
+    "config": {
+      "style": {
+        "pca_components": 8,
+        "z_clip": 5.0,
+        "topic_neutral_features": [],
+        "min_body_sentences": 2
+      },
+      "evaluator": {
+        "relevance_floor": 0.15,
+        "relevance_ceiling": 0.55,
+        "threshold": 0.75,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.0
+      }
+    }
+  },
+  {
+    "n": 2,
+    "change": "Reduced PCA components from 8 to 3",
+    "reason": "Held-out AUC is flat from k=3 to k=10, so the extra components add noise, not discrimination; choose the smallest k that keeps AUC (parsimony, decided on held-out emails only).",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.25932692924145406,
+      "style_mean_delivered": 0.545962756323715,
+      "style_min_delivered": 0.545962756323715,
+      "style_raw_mean_delivered": 0.545962756323715,
+      "style_share_above_0.90_delivered": 0.0,
+      "groundedness_mean_covered": 0.9930278460184733,
+      "groundedness_min_covered": 0.9163341522216797,
+      "groundedness_mean_all": 0.734894042039911,
+      "confidence_mean_covered": 0.9979151636362076,
+      "final_mean_covered": 0.6826499922344232,
+      "final_min_covered": 0.6346768575697614,
+      "covered_with_final_above_threshold": 0.08333333333333333,
+      "fallback_rate": 0.95,
+      "fallback_reasons": {
+        "low_confidence": 17,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.45,
+      "trigger_precision": 0.42105263157894735,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 11,
+        "fn_fallback": 0,
+        "tn_deliver": 1
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 24.005679157562554,
+      "latency_ms_p95": 31.321318441769108,
+      "latency_ms_max": 32.99779200460762,
+      "retrieval_ms_mean": 3.162591496948153,
+      "evaluation_ms_max": 7.103667012415826,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 1,
+          "fallback_rate": 0.75
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 0,
+          "fallback_rate": 1.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 0,
+          "fallback_rate": 1.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 0,
+          "fallback_rate": 1.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.9218565400843883
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.5283039704881933,
+      "style_mean_delivered": 0.5715528200577839,
+      "style_min_delivered": 0.41782438429401186,
+      "style_raw_mean_delivered": 0.5715528200577839,
+      "style_share_above_0.90_delivered": 0.0,
+      "groundedness_mean_covered": 0.9930278460184733,
+      "groundedness_min_covered": 0.9163341522216797,
+      "groundedness_mean_all": 0.734894042039911,
+      "confidence_mean_covered": 0.9979151636362076,
+      "final_mean_covered": 0.8054959942678485,
+      "final_min_covered": 0.6990551020848033,
+      "covered_with_final_above_threshold": 0.8333333333333334,
+      "fallback_rate": 0.45,
+      "fallback_reasons": {
+        "low_confidence": 7,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.85,
+      "trigger_precision": 0.7777777777777778,
+      "trigger_recall": 0.875,
+      "confusion": {
+        "tp_fallback": 7,
+        "fp_fallback": 2,
+        "fn_fallback": 1,
+        "tn_deliver": 10
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 26.843060413375497,
+      "latency_ms_p95": 44.057919055922,
+      "latency_ms_max": 96.32458304986358,
+      "retrieval_ms_mean": 4.553035495337099,
+      "evaluation_ms_max": 12.75574997998774,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 0.5
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 3,
+          "fallback_rate": 0.75
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.9262869198312236
+    },
+    "keep": "Yes - held-out AUC unchanged; fewer noisy dimensions",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 5.0,
+        "topic_neutral_features": [],
+        "min_body_sentences": 2
+      },
+      "evaluator": {
+        "relevance_floor": 0.15,
+        "relevance_ceiling": 0.55,
+        "threshold": 0.75,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.0
+      }
+    }
+  },
+  {
+    "n": 3,
+    "change": "Winsorised standardised features at abs(z) <= 3 (was 5)",
+    "reason": "A single extreme feature (technical-term rate, z=+13 on textbook text) dominated the cosine.",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.5283039704881933,
+      "style_mean_delivered": 0.5715528200577839,
+      "style_min_delivered": 0.41782438429401186,
+      "style_raw_mean_delivered": 0.5715528200577839,
+      "style_share_above_0.90_delivered": 0.0,
+      "groundedness_mean_covered": 0.9930278460184733,
+      "groundedness_min_covered": 0.9163341522216797,
+      "groundedness_mean_all": 0.734894042039911,
+      "confidence_mean_covered": 0.9979151636362076,
+      "final_mean_covered": 0.8054959942678485,
+      "final_min_covered": 0.6990551020848033,
+      "covered_with_final_above_threshold": 0.8333333333333334,
+      "fallback_rate": 0.45,
+      "fallback_reasons": {
+        "low_confidence": 7,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.85,
+      "trigger_precision": 0.7777777777777778,
+      "trigger_recall": 0.875,
+      "confusion": {
+        "tp_fallback": 7,
+        "fp_fallback": 2,
+        "fn_fallback": 1,
+        "tn_deliver": 10
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 26.843060413375497,
+      "latency_ms_p95": 44.057919055922,
+      "latency_ms_max": 96.32458304986358,
+      "retrieval_ms_mean": 4.553035495337099,
+      "evaluation_ms_max": 12.75574997998774,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 0.5
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 3,
+          "fallback_rate": 0.75
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.9262869198312236
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.5094155800905196,
+      "style_mean_delivered": 0.5647582673414611,
+      "style_min_delivered": 0.3984190096816585,
+      "style_raw_mean_delivered": 0.5647582673414611,
+      "style_share_above_0.90_delivered": 0.0,
+      "groundedness_mean_covered": 0.994770884513855,
+      "groundedness_min_covered": 0.9372506141662598,
+      "groundedness_mean_all": 0.73593986513714,
+      "confidence_mean_covered": 0.9979151636362076,
+      "final_mean_covered": 0.8012520588903332,
+      "final_min_covered": 0.6888669266699694,
+      "covered_with_final_above_threshold": 0.8333333333333334,
+      "fallback_rate": 0.45,
+      "fallback_reasons": {
+        "low_confidence": 7,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.85,
+      "trigger_precision": 0.7777777777777778,
+      "trigger_recall": 0.875,
+      "confusion": {
+        "tp_fallback": 7,
+        "fp_fallback": 2,
+        "fn_fallback": 1,
+        "tn_deliver": 10
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 17.05191680812277,
+      "latency_ms_p95": 22.888252715347335,
+      "latency_ms_max": 23.36408302653581,
+      "retrieval_ms_mean": 2.8413333871867508,
+      "evaluation_ms_max": 6.394915981218219,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 0.5
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 3,
+          "fallback_rate": 0.75
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.9225597749648382
+    },
+    "keep": "Yes - standard 3-sigma winsorisation, AUC unchanged",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 3.0,
+        "topic_neutral_features": [],
+        "min_body_sentences": 2
+      },
+      "evaluator": {
+        "relevance_floor": 0.15,
+        "relevance_ceiling": 0.55,
+        "threshold": 0.75,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.0
+      }
+    }
+  },
+  {
+    "n": 4,
+    "change": "Topic-neutral style scoring for technical_rate and vocabulary_richness",
+    "reason": "Both values are fixed by the verbatim textbook sentences (the facts), not by the writer's manner; the style score should not penalise the clone for the topic the user asked about.",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.5094155800905196,
+      "style_mean_delivered": 0.5647582673414611,
+      "style_min_delivered": 0.3984190096816585,
+      "style_raw_mean_delivered": 0.5647582673414611,
+      "style_share_above_0.90_delivered": 0.0,
+      "groundedness_mean_covered": 0.994770884513855,
+      "groundedness_min_covered": 0.9372506141662598,
+      "groundedness_mean_all": 0.73593986513714,
+      "confidence_mean_covered": 0.9979151636362076,
+      "final_mean_covered": 0.8012520588903332,
+      "final_min_covered": 0.6888669266699694,
+      "covered_with_final_above_threshold": 0.8333333333333334,
+      "fallback_rate": 0.45,
+      "fallback_reasons": {
+        "low_confidence": 7,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.85,
+      "trigger_precision": 0.7777777777777778,
+      "trigger_recall": 0.875,
+      "confusion": {
+        "tp_fallback": 7,
+        "fp_fallback": 2,
+        "fn_fallback": 1,
+        "tn_deliver": 10
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 17.05191680812277,
+      "latency_ms_p95": 22.888252715347335,
+      "latency_ms_max": 23.36408302653581,
+      "retrieval_ms_mean": 2.8413333871867508,
+      "evaluation_ms_max": 6.394915981218219,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 0.5
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 3,
+          "fallback_rate": 0.75
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.9225597749648382
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.8132181545068008,
+      "style_mean_delivered": 0.8523254598176595,
+      "style_min_delivered": 0.6920250263165058,
+      "style_raw_mean_delivered": 0.48687793901576054,
+      "style_share_above_0.90_delivered": 0.3076923076923077,
+      "groundedness_mean_covered": 0.9930278460184733,
+      "groundedness_min_covered": 0.9163341522216797,
+      "groundedness_mean_all": 0.734894042039911,
+      "confidence_mean_covered": 0.9979151636362076,
+      "final_mean_covered": 0.9362839277952437,
+      "final_min_covered": 0.8768100105266023,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.35,
+      "fallback_reasons": {
+        "low_confidence": 5,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.95,
+      "trigger_precision": 1.0,
+      "trigger_recall": 0.875,
+      "confusion": {
+        "tp_fallback": 7,
+        "fp_fallback": 0,
+        "fn_fallback": 1,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 15.638078941265121,
+      "latency_ms_p95": 20.361593656707555,
+      "latency_ms_max": 21.35375002399087,
+      "retrieval_ms_mean": 2.7350459014996886,
+      "evaluation_ms_max": 5.7507919846102595,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 3,
+          "fallback_rate": 0.75
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "keep": "Yes - style score now measures manner; Kaminski vs. others still separable",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 3.0,
+        "topic_neutral_features": [
+          "technical_rate",
+          "vocabulary_richness"
+        ],
+        "min_body_sentences": 2
+      },
+      "evaluator": {
+        "relevance_floor": 0.15,
+        "relevance_ceiling": 0.55,
+        "threshold": 0.75,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.0
+      }
+    }
+  },
+  {
+    "n": 5,
+    "change": "Allowed 1-sentence answers (min_body_sentences 2 -> 1)",
+    "reason": "Kaminski's median email is 18 words; forcing 2+ textbook sentences made every answer longer than his typical message.",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.8132181545068008,
+      "style_mean_delivered": 0.8523254598176595,
+      "style_min_delivered": 0.6920250263165058,
+      "style_raw_mean_delivered": 0.48687793901576054,
+      "style_share_above_0.90_delivered": 0.3076923076923077,
+      "groundedness_mean_covered": 0.9930278460184733,
+      "groundedness_min_covered": 0.9163341522216797,
+      "groundedness_mean_all": 0.734894042039911,
+      "confidence_mean_covered": 0.9979151636362076,
+      "final_mean_covered": 0.9362839277952437,
+      "final_min_covered": 0.8768100105266023,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.35,
+      "fallback_reasons": {
+        "low_confidence": 5,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.95,
+      "trigger_precision": 1.0,
+      "trigger_recall": 0.875,
+      "confusion": {
+        "tp_fallback": 7,
+        "fp_fallback": 0,
+        "fn_fallback": 1,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 15.638078941265121,
+      "latency_ms_p95": 20.361593656707555,
+      "latency_ms_max": 21.35375002399087,
+      "retrieval_ms_mean": 2.7350459014996886,
+      "evaluation_ms_max": 5.7507919846102595,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 3,
+          "fallback_rate": 0.75
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9221288470019775,
+      "style_mean_delivered": 0.9646589133142653,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.650269775648849,
+      "style_share_above_0.90_delivered": 0.9230769230769231,
+      "groundedness_mean_covered": 0.9930278460184733,
+      "groundedness_min_covered": 0.9163341522216797,
+      "groundedness_mean_all": 0.7309543917700648,
+      "confidence_mean_covered": 0.966088141391551,
+      "final_mean_covered": 0.9754344566612457,
+      "final_min_covered": 0.9423160786015938,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.35,
+      "fallback_reasons": {
+        "low_confidence": 5,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.95,
+      "trigger_precision": 1.0,
+      "trigger_recall": 0.875,
+      "confusion": {
+        "tp_fallback": 7,
+        "fp_fallback": 0,
+        "fn_fallback": 1,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 15.445868740789592,
+      "latency_ms_p95": 19.757757644401863,
+      "latency_ms_max": 20.595500012859702,
+      "retrieval_ms_mean": 2.6624875026755035,
+      "evaluation_ms_max": 4.299666965380311,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 3,
+          "fallback_rate": 0.75
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "keep": "Yes - answers match his length; decisions unchanged",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 3.0,
+        "topic_neutral_features": [
+          "technical_rate",
+          "vocabulary_richness"
+        ],
+        "min_body_sentences": 1
+      },
+      "evaluator": {
+        "relevance_floor": 0.15,
+        "relevance_ceiling": 0.55,
+        "threshold": 0.75,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.0
+      }
+    }
+  },
+  {
+    "n": 6,
+    "change": "Relevance calibration anchors 0.15/0.55 -> 0.30/0.75",
+    "reason": "Groundedness saturated at 1.00 for every covered query and 'Explain quantum computing' (mentioned once in passing in the KB) was delivered.",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9221288470019775,
+      "style_mean_delivered": 0.9646589133142653,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.650269775648849,
+      "style_share_above_0.90_delivered": 0.9230769230769231,
+      "groundedness_mean_covered": 0.9930278460184733,
+      "groundedness_min_covered": 0.9163341522216797,
+      "groundedness_mean_all": 0.7309543917700648,
+      "confidence_mean_covered": 0.966088141391551,
+      "final_mean_covered": 0.9754344566612457,
+      "final_min_covered": 0.9423160786015938,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.35,
+      "fallback_reasons": {
+        "low_confidence": 5,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.95,
+      "trigger_precision": 1.0,
+      "trigger_recall": 0.875,
+      "confusion": {
+        "tp_fallback": 7,
+        "fp_fallback": 0,
+        "fn_fallback": 1,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 15.445868740789592,
+      "latency_ms_p95": 19.757757644401863,
+      "latency_ms_max": 20.595500012859702,
+      "retrieval_ms_mean": 2.6624875026755035,
+      "evaluation_ms_max": 4.299666965380311,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 3,
+          "correct": 3,
+          "fallback_rate": 0.75
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9221288470019775,
+      "style_mean_delivered": 0.9625142249388653,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6429729817792359,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9222275043527285,
+      "groundedness_min_covered": 0.7277836203575134,
+      "groundedness_mean_all": 0.6147285063564778,
+      "confidence_mean_covered": 0.8939414196443645,
+      "final_mean_covered": 0.9326849756455106,
+      "final_min_covered": 0.8196604322637658,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 15.921024838462472,
+      "latency_ms_p95": 20.643083332106475,
+      "latency_ms_max": 23.66091590374708,
+      "retrieval_ms_mean": 2.6511500182095915,
+      "evaluation_ms_max": 4.3600419303402305,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "keep": "Yes - fixes the false delivery, groundedness becomes informative, all covered queries still pass",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 3.0,
+        "topic_neutral_features": [
+          "technical_rate",
+          "vocabulary_richness"
+        ],
+        "min_body_sentences": 1
+      },
+      "evaluator": {
+        "relevance_floor": 0.3,
+        "relevance_ceiling": 0.75,
+        "threshold": 0.75,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.0
+      }
+    }
+  },
+  {
+    "n": 7,
+    "change": "Down-ranked context-dependent sentences (anaphora_penalty 0 -> 0.08)",
+    "reason": "Reading delivered answers showed openers like 'It is often used with a mutex...' and 'For example, when you enter...' that make no sense without the previous sentence.",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9221288470019775,
+      "style_mean_delivered": 0.9625142249388653,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6429729817792359,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9222275043527285,
+      "groundedness_min_covered": 0.7277836203575134,
+      "groundedness_mean_all": 0.6147285063564778,
+      "confidence_mean_covered": 0.8939414196443645,
+      "final_mean_covered": 0.9326849756455106,
+      "final_min_covered": 0.8196604322637658,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 15.921024838462472,
+      "latency_ms_p95": 20.643083332106475,
+      "latency_ms_max": 23.66091590374708,
+      "retrieval_ms_mean": 2.6511500182095915,
+      "evaluation_ms_max": 4.3600419303402305,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9173053050879408,
+      "style_mean_delivered": 0.9584477467499871,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6257267401320281,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9145399232705435,
+      "groundedness_min_covered": 0.6603248417377472,
+      "groundedness_mean_all": 0.6074763832986354,
+      "confidence_mean_covered": 0.8994687590621666,
+      "final_mean_covered": 0.9290888198206456,
+      "final_min_covered": 0.7765065623653872,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 16.04422075324692,
+      "latency_ms_p95": 20.994101522956047,
+      "latency_ms_max": 23.638625047169626,
+      "retrieval_ms_mean": 2.6671707921195775,
+      "evaluation_ms_max": 5.906624952331185,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "keep": "Yes - answers start with self-contained sentences at no cost to decisions",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 3.0,
+        "topic_neutral_features": [
+          "technical_rate",
+          "vocabulary_richness"
+        ],
+        "min_body_sentences": 1
+      },
+      "evaluator": {
+        "relevance_floor": 0.3,
+        "relevance_ceiling": 0.75,
+        "threshold": 0.75,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.08
+      }
+    }
+  },
+  {
+    "n": 8,
+    "change": "Tried threshold 0.70 (was 0.75)",
+    "reason": "Spec asks to test 0.70 / 0.75 / 0.80.",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9173053050879408,
+      "style_mean_delivered": 0.9584477467499871,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6257267401320281,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9145399232705435,
+      "groundedness_min_covered": 0.6603248417377472,
+      "groundedness_mean_all": 0.6074763832986354,
+      "confidence_mean_covered": 0.8994687590621666,
+      "final_mean_covered": 0.9290888198206456,
+      "final_min_covered": 0.7765065623653872,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 16.04422075324692,
+      "latency_ms_p95": 20.994101522956047,
+      "latency_ms_max": 23.638625047169626,
+      "retrieval_ms_mean": 2.6671707921195775,
+      "evaluation_ms_max": 5.906624952331185,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9173053050879408,
+      "style_mean_delivered": 0.9584477467499871,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6257267401320281,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9145399232705435,
+      "groundedness_min_covered": 0.6603248417377472,
+      "groundedness_mean_all": 0.6074763832986354,
+      "confidence_mean_covered": 0.8994687590621666,
+      "final_mean_covered": 0.9290888198206456,
+      "final_min_covered": 0.7765065623653872,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 16.0368939046748,
+      "latency_ms_p95": 20.561268122401092,
+      "latency_ms_max": 23.467833059839904,
+      "retrieval_ms_mean": 2.642885298701003,
+      "evaluation_ms_max": 6.385958986356854,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "keep": "No - no accuracy gain; keep spec value",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 3.0,
+        "topic_neutral_features": [
+          "technical_rate",
+          "vocabulary_richness"
+        ],
+        "min_body_sentences": 1
+      },
+      "evaluator": {
+        "relevance_floor": 0.3,
+        "relevance_ceiling": 0.75,
+        "threshold": 0.7,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.08
+      }
+    }
+  },
+  {
+    "n": 9,
+    "change": "Tried threshold 0.80 (was 0.75)",
+    "reason": "Spec asks to test 0.70 / 0.75 / 0.80.",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9173053050879408,
+      "style_mean_delivered": 0.9584477467499871,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6257267401320281,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9145399232705435,
+      "groundedness_min_covered": 0.6603248417377472,
+      "groundedness_mean_all": 0.6074763832986354,
+      "confidence_mean_covered": 0.8994687590621666,
+      "final_mean_covered": 0.9290888198206456,
+      "final_min_covered": 0.7765065623653872,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 16.04422075324692,
+      "latency_ms_p95": 20.994101522956047,
+      "latency_ms_max": 23.638625047169626,
+      "retrieval_ms_mean": 2.6671707921195775,
+      "evaluation_ms_max": 5.906624952331185,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9173053050879408,
+      "style_mean_delivered": 0.9598364689490411,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6300468109896838,
+      "style_share_above_0.90_delivered": 0.9090909090909091,
+      "groundedness_mean_covered": 0.9145399232705435,
+      "groundedness_min_covered": 0.6603248417377472,
+      "groundedness_mean_all": 0.6074763832986354,
+      "confidence_mean_covered": 0.8994687590621666,
+      "final_mean_covered": 0.9290888198206456,
+      "final_min_covered": 0.7765065623653872,
+      "covered_with_final_above_threshold": 0.9166666666666666,
+      "fallback_rate": 0.45,
+      "fallback_reasons": {
+        "low_confidence": 7,
+        "user_request": 2
+      },
+      "trigger_accuracy": 0.95,
+      "trigger_precision": 0.8888888888888888,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 1,
+        "fn_fallback": 0,
+        "tn_deliver": 11
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 16.399681195616722,
+      "latency_ms_p95": 22.789101756643504,
+      "latency_ms_max": 23.677707999013364,
+      "retrieval_ms_mean": 2.661083312705159,
+      "evaluation_ms_max": 5.845875013619661,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 1,
+          "correct": 3,
+          "fallback_rate": 0.25
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "keep": "No - no accuracy gain; keep spec value",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 3.0,
+        "topic_neutral_features": [
+          "technical_rate",
+          "vocabulary_richness"
+        ],
+        "min_body_sentences": 1
+      },
+      "evaluator": {
+        "relevance_floor": 0.3,
+        "relevance_ceiling": 0.75,
+        "threshold": 0.8,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.08
+      }
+    }
+  },
+  {
+    "n": 10,
+    "change": "Tried weights 0.5/0.3/0.2 (was 0.4/0.4/0.2)",
+    "reason": "Style is consistently strong; check whether shifting weight to it changes decisions.",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9173053050879408,
+      "style_mean_delivered": 0.9584477467499871,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6257267401320281,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9145399232705435,
+      "groundedness_min_covered": 0.6603248417377472,
+      "groundedness_mean_all": 0.6074763832986354,
+      "confidence_mean_covered": 0.8994687590621666,
+      "final_mean_covered": 0.9290888198206456,
+      "final_min_covered": 0.7765065623653872,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 16.04422075324692,
+      "latency_ms_p95": 20.994101522956047,
+      "latency_ms_max": 23.638625047169626,
+      "retrieval_ms_mean": 2.6671707921195775,
+      "evaluation_ms_max": 5.906624952331185,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9173053050879408,
+      "style_mean_delivered": 0.9584477467499871,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6257267401320281,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9145399232705435,
+      "groundedness_min_covered": 0.6603248417377472,
+      "groundedness_mean_all": 0.6074763832986354,
+      "confidence_mean_covered": 0.8994687590621666,
+      "final_mean_covered": 0.9334796021685899,
+      "final_min_covered": 0.8047912584476516,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 16.08204796211794,
+      "latency_ms_p95": 20.54152769269422,
+      "latency_ms_max": 23.39758409652859,
+      "retrieval_ms_mean": 2.658320969203487,
+      "evaluation_ms_max": 6.240707938559353,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "keep": "No - no accuracy gain and it weakens the factual-accuracy check; keep 0.4/0.4/0.2",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 3.0,
+        "topic_neutral_features": [
+          "technical_rate",
+          "vocabulary_richness"
+        ],
+        "min_body_sentences": 1
+      },
+      "evaluator": {
+        "relevance_floor": 0.3,
+        "relevance_ceiling": 0.75,
+        "threshold": 0.75,
+        "style_weight": 0.5,
+        "groundedness_weight": 0.3,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 1
+      },
+      "rag": {
+        "anaphora_penalty": 0.08
+      }
+    }
+  },
+  {
+    "n": 11,
+    "change": "Disabled reflection retry (max_reflections 1 -> 0)",
+    "reason": "Check whether the broader-retrieval retry earns its latency.",
+    "before": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9173053050879408,
+      "style_mean_delivered": 0.9584477467499871,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6257267401320281,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9145399232705435,
+      "groundedness_min_covered": 0.6603248417377472,
+      "groundedness_mean_all": 0.6074763832986354,
+      "confidence_mean_covered": 0.8994687590621666,
+      "final_mean_covered": 0.9290888198206456,
+      "final_min_covered": 0.7765065623653872,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 16.04422075324692,
+      "latency_ms_p95": 20.994101522956047,
+      "latency_ms_max": 23.638625047169626,
+      "retrieval_ms_mean": 2.6671707921195775,
+      "evaluation_ms_max": 5.906624952331185,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "after": {
+      "n_queries": 20,
+      "n_query_types": 7,
+      "style_mean_all": 0.9154361743194352,
+      "style_mean_delivered": 0.9584477467499871,
+      "style_min_delivered": 0.8952036468008839,
+      "style_raw_mean_delivered": 0.6257267401320281,
+      "style_share_above_0.90_delivered": 0.9166666666666666,
+      "groundedness_mean_covered": 0.9145399232705435,
+      "groundedness_min_covered": 0.6603248417377472,
+      "groundedness_mean_all": 0.6074763832986354,
+      "confidence_mean_covered": 0.8994687590621666,
+      "final_mean_covered": 0.9290888198206456,
+      "final_min_covered": 0.7765065623653872,
+      "covered_with_final_above_threshold": 1.0,
+      "fallback_rate": 0.4,
+      "fallback_reasons": {
+        "low_confidence": 6,
+        "user_request": 2
+      },
+      "trigger_accuracy": 1.0,
+      "trigger_precision": 1.0,
+      "trigger_recall": 1.0,
+      "confusion": {
+        "tp_fallback": 8,
+        "fp_fallback": 0,
+        "fn_fallback": 0,
+        "tn_deliver": 12
+      },
+      "citation_coverage_delivered": 1.0,
+      "booking_link_generation": 1.0,
+      "context_summary_generation": 1.0,
+      "latency_ms_mean": 13.738145760726184,
+      "latency_ms_p95": 15.738781221443787,
+      "latency_ms_max": 15.943625010550022,
+      "retrieval_ms_mean": 2.63013961375691,
+      "evaluation_ms_max": 5.818625097163022,
+      "by_type": {
+        "definition": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "explanation": {
+          "n": 4,
+          "fallback": 0,
+          "correct": 4,
+          "fallback_rate": 0.0
+        },
+        "comparison": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "procedural": {
+          "n": 2,
+          "fallback": 0,
+          "correct": 2,
+          "fallback_rate": 0.0
+        },
+        "out_of_domain": {
+          "n": 4,
+          "fallback": 4,
+          "correct": 4,
+          "fallback_rate": 1.0
+        },
+        "booking_request": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        },
+        "ambiguous": {
+          "n": 2,
+          "fallback": 2,
+          "correct": 2,
+          "fallback_rate": 1.0
+        }
+      },
+      "holdout_auc": 0.916501406469761
+    },
+    "keep": "No - retry is cheap (< 10 ms) and only runs on low scores; keep it",
+    "config": {
+      "style": {
+        "pca_components": 3,
+        "z_clip": 3.0,
+        "topic_neutral_features": [
+          "technical_rate",
+          "vocabulary_richness"
+        ],
+        "min_body_sentences": 1
+      },
+      "evaluator": {
+        "relevance_floor": 0.3,
+        "relevance_ceiling": 0.75,
+        "threshold": 0.75,
+        "style_weight": 0.4,
+        "groundedness_weight": 0.4,
+        "confidence_weight": 0.2
+      },
+      "planner": {
+        "max_reflections": 0
+      },
+      "rag": {
+        "anaphora_penalty": 0.08
+      }
+    }
+  }
+]

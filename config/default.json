@@ -1,0 +1,13 @@
+{
+  "_comment": "Only values that differ from code defaults. Each is traced to an entry in ITERATION_LOG.md (see its 'Final configuration and traceability' table).",
+  "style": {
+    "pca_components": 3,
+    "z_clip": 3.0,
+    "topic_neutral_features": ["technical_rate", "vocabulary_richness"],
+    "min_body_sentences": 1
+  },
+  "evaluator": {
+    "relevance_floor": 0.30,
+    "relevance_ceiling": 0.75
+  }
+}

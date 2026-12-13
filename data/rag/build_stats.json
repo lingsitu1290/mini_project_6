@@ -1,0 +1,24 @@
+{
+  "n_chunks": 1644,
+  "n_sentences": 4688,
+  "dim": 384,
+  "chunk_embedding_s": 5.9,
+  "sentence_embedding_s": 3.37,
+  "total_indexing_s": 9.34,
+  "topics": [
+    "Computer Networking: A Top-Down Approach",
+    "Computer Security",
+    "Distributed Systems",
+    "Introduction to Database Systems",
+    "Introduction to Operating Systems"
+  ],
+  "chunks_per_topic": {
+    "Computer Networking: A Top-Down Approach": 344,
+    "Computer Security": 364,
+    "Distributed Systems": 325,
+    "Introduction to Database Systems": 328,
+    "Introduction to Operating Systems": 283
+  },
+  "chunk_size": 500,
+  "chunk_overlap": 50
+}

@@ -1,0 +1,206 @@
+{
+  "build": {
+    "n_chunks": 1644,
+    "n_sentences": 4688,
+    "dim": 384,
+    "chunk_embedding_s": 5.9,
+    "sentence_embedding_s": 3.37,
+    "total_indexing_s": 9.34,
+    "topics": [
+      "Computer Networking: A Top-Down Approach",
+      "Computer Security",
+      "Distributed Systems",
+      "Introduction to Database Systems",
+      "Introduction to Operating Systems"
+    ],
+    "chunks_per_topic": {
+      "Computer Networking: A Top-Down Approach": 344,
+      "Computer Security": 364,
+      "Distributed Systems": 325,
+      "Introduction to Database Systems": 328,
+      "Introduction to Operating Systems": 283
+    },
+    "chunk_size": 500,
+    "chunk_overlap": 50,
+    "end_to_end_build_s_incl_dataset_load": 11.85
+  },
+  "query_ms_mean": 2.617799793370068,
+  "query_ms_max": 2.801000024192035,
+  "spot_check": [
+    {
+      "query": "What is TCP/IP?",
+      "top5": [
+        {
+          "similarity": 0.822,
+          "topic": "Distributed Systems",
+          "section": "8. Communication Protocols",
+          "preview": "1. TCP/IP: Transmission Control Protocol/Internet Protocol (TCP/IP) is the foundation protocol for the internet. It prov"
+        },
+        {
+          "similarity": 0.793,
+          "topic": "Distributed Systems",
+          "section": "4.1. Basics of Computer Networks",
+          "preview": "TCP/IP is composed of two main protocols:\n\n1. Transmission Control Protocol (TCP): TCP is responsible for breaking down "
+        },
+        {
+          "similarity": 0.765,
+          "topic": "Computer Networking: A Top-Down Approach",
+          "section": "5.2. TCP vs. UDP",
+          "preview": "TCP is a connection-oriented protocol, which means that it establishes a connection between the sender and receiver befo"
+        },
+        {
+          "similarity": 0.755,
+          "topic": "Distributed Systems",
+          "section": "4.1. Basics of Computer Networks",
+          "preview": "An example of how TCP/IP works is when you access a website using a web browser. The web browser sends a request to the "
+        },
+        {
+          "similarity": 0.743,
+          "topic": "Introduction to Operating Systems",
+          "section": "7.2. Network Protocols and Layers",
+          "preview": "The most commonly used network protocol suite is TCP/IP (Transmission Control Protocol/Internet Protocol). TCP/IP is a s"
+        }
+      ]
+    },
+    {
+      "query": "How do databases work?",
+      "top5": [
+        {
+          "similarity": 0.772,
+          "topic": "Distributed Systems",
+          "section": "7.1. Basics of Databases",
+          "preview": "Before diving into distributed databases, let's first review the basics of databases. A database is an organized collect"
+        },
+        {
+          "similarity": 0.728,
+          "topic": "Distributed Systems",
+          "section": "7.1. Basics of Databases",
+          "preview": "Databases are used in a wide range of applications, including e-commerce, banking, healthcare, and social media. They pr"
+        },
+        {
+          "similarity": 0.716,
+          "topic": "Distributed Systems",
+          "section": "7.1. Basics of Databases",
+          "preview": "There are two main types of databases: relational databases and non-relational databases. Relational databases store dat"
+        },
+        {
+          "similarity": 0.716,
+          "topic": "Introduction to Database Systems",
+          "section": "2.3.3. Data Storage and Retrieval",
+          "preview": "In a database system, data is typically stored in tables, which consist of rows and columns. Each row represents a recor"
+        },
+        {
+          "similarity": 0.693,
+          "topic": "Introduction to Database Systems",
+          "section": "4.1. Basic Concepts of Relational Databases",
+          "preview": "These basic concepts provide a solid understanding of how relational databases work and how data is organized within the"
+        }
+      ]
+    },
+    {
+      "query": "What is a deadlock?",
+      "top5": [
+        {
+          "similarity": 0.578,
+          "topic": "Introduction to Operating Systems",
+          "section": "8.3. Thread Synchronization and Deadlocks",
+          "preview": "One common synchronization mechanism is the use of locks or mutexes. A lock is a synchronization primitive that allows o"
+        },
+        {
+          "similarity": 0.561,
+          "topic": "Introduction to Operating Systems",
+          "section": "8.3. Thread Synchronization and Deadlocks",
+          "preview": "For example, consider a bank account that can be accessed by multiple threads. To ensure that the account balance is upd"
+        },
+        {
+          "similarity": 0.534,
+          "topic": "Introduction to Operating Systems",
+          "section": "8.2. Multithreading and Concurrency",
+          "preview": "Concurrency refers to the ability of a program to make progress on multiple tasks at the same time. In a concurrent prog"
+        },
+        {
+          "similarity": 0.49,
+          "topic": "Distributed Systems",
+          "section": "1.3. Synchronization and Mutual Exclusion",
+          "preview": "In distributed systems, synchronization and mutual exclusion are crucial for maintaining data consistency, avoiding conf"
+        },
+        {
+          "similarity": 0.488,
+          "topic": "Introduction to Operating Systems",
+          "section": "8.3. Thread Synchronization and Deadlocks",
+          "preview": "In the example above, the BankAccount class uses a lock to synchronize access to the balance attribute. The deposit and "
+        }
+      ]
+    },
+    {
+      "query": "How does public key encryption work?",
+      "top5": [
+        {
+          "similarity": 0.682,
+          "topic": "Distributed Systems",
+          "section": "11.3. Encryption and Key Management",
+          "preview": "Asymmetric encryption, also known as public-key encryption, uses a pair of keys: a public key and a private key. The pub"
+        },
+        {
+          "similarity": 0.66,
+          "topic": "Introduction to Database Systems",
+          "section": "7.3. Encryption and Data Protection",
+          "preview": "- Asymmetric encryption: This involves using a pair of keys - a public key and a private key. The public key is used to "
+        },
+        {
+          "similarity": 0.656,
+          "topic": "Computer Security",
+          "section": "3. Encryption",
+          "preview": "Asymmetric encryption, also known as public-key encryption, uses a pair of keys: a public key for encryption and a priva"
+        },
+        {
+          "similarity": 0.649,
+          "topic": "Computer Networking: A Top-Down Approach",
+          "section": "8.2. Cryptography and Authentication",
+          "preview": "Asymmetric key cryptography, also known as public key cryptography, uses a pair of keys: a public key and a private key."
+        },
+        {
+          "similarity": 0.639,
+          "topic": "Computer Networking: A Top-Down Approach",
+          "section": "8.2. Cryptography and Authentication",
+          "preview": "For example, let's say Alice wants to send a secure message to Bob. Bob generates a pair of keys: a public key and a pri"
+        }
+      ]
+    },
+    {
+      "query": "How does virtual memory work?",
+      "top5": [
+        {
+          "similarity": 0.845,
+          "topic": "Introduction to Operating Systems",
+          "section": "3.2. Virtual Memory and Paging",
+          "preview": "Virtual memory is a memory management technique that allows a computer system to use more memory than is physically avai"
+        },
+        {
+          "similarity": 0.719,
+          "topic": "Introduction to Operating Systems",
+          "section": "3.2. Virtual Memory and Paging",
+          "preview": "When a process accesses a memory location, the virtual memory manager translates the virtual address to a physical addre"
+        },
+        {
+          "similarity": 0.703,
+          "topic": "Introduction to Operating Systems",
+          "section": "3.2. Virtual Memory and Paging",
+          "preview": "In virtual memory systems, the memory address space of a process is divided into fixed-size blocks called pages. The phy"
+        },
+        {
+          "similarity": 0.703,
+          "topic": "Introduction to Operating Systems",
+          "section": "3.2. Virtual Memory and Paging",
+          "preview": "When a process accesses a memory location, the virtual memory manager translates the virtual address to a physical addre"
+        },
+        {
+          "similarity": 0.67,
+          "topic": "Introduction to Operating Systems",
+          "section": "3.2. Virtual Memory and Paging",
+          "preview": "In this system, the virtual address space is divided into 1 million pages (4 GB / 4 KB), and the physical memory is divi"
+        }
+      ]
+    }
+  ]
+}

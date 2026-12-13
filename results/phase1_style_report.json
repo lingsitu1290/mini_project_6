@@ -1,0 +1,201 @@
+{
+  "employee": "Vince Kaminski",
+  "mailbox": "kaminski-v",
+  "emails_total": 2637,
+  "emails_train": 2242,
+  "emails_holdout": 395,
+  "background_train": 2040,
+  "background_holdout": 360,
+  "load_report": {},
+  "numeric_features": [
+    "log_word_count",
+    "has_greeting",
+    "has_signoff",
+    "ellipsis_rate",
+    "exclamation_rate",
+    "dash_rate",
+    "capitalization_ratio",
+    "question_count",
+    "vocabulary_richness",
+    "common_phrase_rate",
+    "reasoning_rate",
+    "sentiment_pos",
+    "sentiment_neg",
+    "formality",
+    "technical_rate",
+    "avg_sentence_length",
+    "contraction_rate"
+  ],
+  "spec_feature_to_columns": {
+    "average_message_length": [
+      "log_word_count"
+    ],
+    "greeting_signoff_patterns": [
+      "has_greeting",
+      "has_signoff"
+    ],
+    "punctuation_patterns": [
+      "ellipsis_rate",
+      "exclamation_rate",
+      "dash_rate"
+    ],
+    "capitalization_ratio": [
+      "capitalization_ratio"
+    ],
+    "question_frequency": [
+      "question_count"
+    ],
+    "vocabulary_richness": [
+      "vocabulary_richness"
+    ],
+    "common_phrases": [
+      "common_phrase_rate"
+    ],
+    "reasoning_patterns": [
+      "reasoning_rate"
+    ],
+    "sentiment_distribution": [
+      "sentiment_pos",
+      "sentiment_neg"
+    ],
+    "formality_level": [
+      "formality"
+    ],
+    "technical_terminology": [
+      "technical_rate"
+    ]
+  },
+  "feature_extraction_coverage": 1.0,
+  "style_features": {
+    "average_message_length": 28.244727918835224,
+    "greeting_patterns": {
+      "Name,": 0.816159672472748,
+      "none": 0.1669998034470424,
+      "Hello": 0.007627984291316711,
+      "Dear": 0.006729922663095754,
+      "Hi": 0.002482617125796883
+    },
+    "signoff_patterns": {
+      "Vince": 0.8406026414876704,
+      "Vince Kaminski": 0.07992934741464473,
+      "none": 0.05542812324089796,
+      "Name": 0.019127434232815998,
+      "Thanks": 0.010670985818972117,
+      "All The Best": 0.0020579999999999995,
+      "Talk To You Soon": 0.0004941296200834564,
+      "Regards": 4.0759650031394604e-05,
+      "Best Regards": 1.6421248404048532e-06,
+      "Take Care": 1.300911044631777e-08,
+      "Sincerely": 3.820083456545409e-09
+    },
+    "punctuation_patterns": {
+      "please_comma": 0.15072792887382294,
+      "dashes": 0.045076533657483445,
+      "ellipsis": 0.007993564091091223,
+      "exclamation": 0.00019797051845965783,
+      "multi_exclaim": 2.8485369059657976e-05
+    },
+    "capitalization_ratio": 0.08455942261497126,
+    "question_frequency": 0.1932755688471359,
+    "vocabulary_richness": 0.94691462160777,
+    "common_phrases": [
+      "i shall",
+      "shall be",
+      "we shall",
+      "your message",
+      "be glad",
+      "thanks a lot",
+      "glad to",
+      "my group",
+      "shall send",
+      "a very"
+    ],
+    "common_phrase_frequency": {
+      "i shall": 0.1988575681539251,
+      "shall be": 0.1025090511923177,
+      "your message": 0.05914877745387501,
+      "glad to": 0.04732011859674218,
+      "my group": 0.04079061605622701,
+      "we shall": 0.03480138408998977,
+      "be glad": 0.028508845782974142,
+      "a very": 0.018885713346340843,
+      "thanks a lot": 0.01477136378885361,
+      "shall send": 0.014672855726180694
+    },
+    "reasoning_patterns": {
+      "since": 0.00420013493149153,
+      "otherwise": 0.0029810895303860143,
+      "because": 0.002633200258073888,
+      "given that": 0.002152727985364219,
+      "therefore": 0.0014405999999999996,
+      "so that": 0.0006284155663054116,
+      "however": 0.00041486192559056934,
+      "for example": 4.155916356298078e-06,
+      "unless": 9.071024897061122e-07,
+      "in addition": 6.626566045463512e-08,
+      "on the other hand": 3.2470173622771205e-08
+    },
+    "sentiment_distribution": {
+      "pos": 0.6405844351006709,
+      "neu": 0.2887535967953742,
+      "neg": 0.0706619681039546
+    },
+    "formality_level": 0.5635530779642106,
+    "technical_terminology": 0.006385992434761005,
+    "avg_sentence_length": 9.244665876529307,
+    "contraction_rate": 0.6263082306361852,
+    "closing_lines": [
+      "Well deserved.",
+      "Thanks a lot.",
+      "Any interest?",
+      "Please, let me know.",
+      "Please, let me know what you think.",
+      "for you.",
+      "I shall attend."
+    ],
+    "opening_lines": [
+      "Thanks.",
+      "Thanks for your message.",
+      "Thanks a lot.",
+      "No problem.",
+      "Congratulations.",
+      "Thanks for the invitation.",
+      "FYI.",
+      "Yes.",
+      "Please, take a look at it.",
+      "Thanks for the message."
+    ]
+  },
+  "pca_components": 3,
+  "pca_explained_variance": 0.46762583574180827,
+  "incremental": {
+    "batches": 45,
+    "alpha": 0.3,
+    "mean_drift_per_batch": 0.002398362982709805,
+    "max_drift": 0.013577868976141994
+  },
+  "validation_topic_neutral": {
+    "holdout_n": 395,
+    "others_n": 360,
+    "holdout_mean": 0.6645911157769182,
+    "holdout_median": 0.7573758803602907,
+    "others_mean": 0.10119541251978724,
+    "others_median": 0.0,
+    "auc": 0.916501406469761,
+    "holdout_centroid_similarity": 0.9928505222354531,
+    "others_centroid_similarity": -0.973080572652194
+  },
+  "validation_raw": {
+    "holdout_n": 395,
+    "others_n": 360,
+    "holdout_mean": 0.6058103456657449,
+    "holdout_median": 0.6769430486489059,
+    "others_mean": 0.08039565285059748,
+    "others_median": 0.0,
+    "auc": 0.9225597749648382,
+    "holdout_centroid_similarity": 0.9928505222354531,
+    "others_centroid_similarity": -0.973080572652194
+  },
+  "profile_path": "data/models/style_profile_kaminski-v.json",
+  "seconds": 1.5
+}

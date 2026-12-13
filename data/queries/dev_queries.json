@@ -1,0 +1,22 @@
+[
+ {"id": "dev01", "query": "What is TCP/IP?", "type": "definition", "expected": "deliver", "user": "Alex"},
+ {"id": "dev02", "query": "What is a deadlock?", "type": "definition", "expected": "deliver", "user": "Maria"},
+ {"id": "dev03", "query": "What is database normalization?", "type": "definition", "expected": "deliver", "user": "Sam"},
+ {"id": "dev04", "query": "What is a firewall?", "type": "definition", "expected": "deliver", "user": "Priya"},
+ {"id": "dev05", "query": "How does virtual memory work?", "type": "explanation", "expected": "deliver", "user": "Alex"},
+ {"id": "dev06", "query": "How does public key encryption work?", "type": "explanation", "expected": "deliver", "user": "Maria"},
+ {"id": "dev07", "query": "How do databases ensure transactions are atomic?", "type": "explanation", "expected": "deliver", "user": "Sam"},
+ {"id": "dev08", "query": "How does the OS schedule processes on the CPU?", "type": "explanation", "expected": "deliver", "user": "Priya"},
+ {"id": "dev09", "query": "What is the difference between TCP and UDP?", "type": "comparison", "expected": "deliver", "user": "Alex"},
+ {"id": "dev10", "query": "Compare symmetric and asymmetric encryption.", "type": "comparison", "expected": "deliver", "user": "Maria"},
+ {"id": "dev11", "query": "How can I protect a web application from SQL injection?", "type": "procedural", "expected": "deliver", "user": "Sam"},
+ {"id": "dev12", "query": "How should I choose a consistency model for a distributed database?", "type": "procedural", "expected": "deliver", "user": "Priya"},
+ {"id": "dev13", "query": "Explain quantum computing", "type": "out_of_domain", "expected": "fallback", "user": "Alex"},
+ {"id": "dev14", "query": "Explain dark matter physics", "type": "out_of_domain", "expected": "fallback", "user": "Maria"},
+ {"id": "dev15", "query": "What's the weather today?", "type": "out_of_domain", "expected": "fallback", "user": "Sam"},
+ {"id": "dev16", "query": "What is a good recipe for lasagna?", "type": "out_of_domain", "expected": "fallback", "user": "Priya"},
+ {"id": "dev17", "query": "Can I schedule a call?", "type": "booking_request", "expected": "fallback", "user": "Alex"},
+ {"id": "dev18", "query": "I'd like to talk to someone directly about our database project.", "type": "booking_request", "expected": "fallback", "user": "Maria"},
+ {"id": "dev19", "query": "Can you help me with that thing?", "type": "ambiguous", "expected": "fallback", "user": "Sam"},
+ {"id": "dev20", "query": "What about it?", "type": "ambiguous", "expected": "fallback", "user": "Priya"}
+]

@@ -1,0 +1,18 @@
+# Python 3.10+ (developed on 3.12). Pinned to the versions the results were produced with.
+crewai==1.15.42
+faiss-cpu==1.16.0
+sentence-transformers==6.3.0
+torch==2.15.0
+datasets==5.2.0
+huggingface_hub==2.4.0
+langchain-text-splitters==1.1.3
+pydantic==2.12.5
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+vaderSentiment==3.3.2
+matplotlib==3.11.2
+seaborn==0.13.2
+rich==14.3.4
+pytest==9.2.0
+pytest-cov==7.1.0

@@ -1,0 +1,220 @@
+[
+ {
+  "id": "t01",
+  "query": "What is a router?",
+  "type": "definition",
+  "expected": "deliver",
+  "user": "Jordan"
+ },
+ {
+  "id": "t02",
+  "query": "What is a mutex?",
+  "type": "definition",
+  "expected": "deliver",
+  "user": "Lena"
+ },
+ {
+  "id": "t03",
+  "query": "What is a primary key in a relational database?",
+  "type": "definition",
+  "expected": "deliver",
+  "user": "Omar"
+ },
+ {
+  "id": "t04",
+  "query": "What is a hash function used for in security?",
+  "type": "definition",
+  "expected": "deliver",
+  "user": "Kim"
+ },
+ {
+  "id": "t05",
+  "query": "How does DNS resolve a domain name?",
+  "type": "explanation",
+  "expected": "deliver",
+  "user": "Jordan"
+ },
+ {
+  "id": "t06",
+  "query": "How does paging work in an operating system?",
+  "type": "explanation",
+  "expected": "deliver",
+  "user": "Lena"
+ },
+ {
+  "id": "t07",
+  "query": "How does two-phase commit work?",
+  "type": "kb_gap",
+  "expected": "fallback",
+  "user": "Omar",
+  "note": "Knowledge base has no two-phase-commit section (top-1 similarity 0.40); label set by coverage check before scoring."
+ },
+ {
+  "id": "t08",
+  "query": "How do routers decide where to send packets?",
+  "type": "explanation",
+  "expected": "deliver",
+  "user": "Kim"
+ },
+ {
+  "id": "t09",
+  "query": "What is the difference between a process and a thread?",
+  "type": "comparison",
+  "expected": "deliver",
+  "user": "Jordan"
+ },
+ {
+  "id": "t10",
+  "query": "Compare relational and NoSQL databases.",
+  "type": "comparison",
+  "expected": "deliver",
+  "user": "Lena"
+ },
+ {
+  "id": "t11",
+  "query": "What is the difference between authentication and authorization?",
+  "type": "comparison",
+  "expected": "deliver",
+  "user": "Omar"
+ },
+ {
+  "id": "t12",
+  "query": "How can I prevent race conditions in multithreaded code?",
+  "type": "procedural",
+  "expected": "deliver",
+  "user": "Kim"
+ },
+ {
+  "id": "t13",
+  "query": "How should passwords be stored securely?",
+  "type": "procedural",
+  "expected": "deliver",
+  "user": "Jordan"
+ },
+ {
+  "id": "t14",
+  "query": "How do I make a distributed system fault tolerant?",
+  "type": "procedural",
+  "expected": "deliver",
+  "user": "Lena"
+ },
+ {
+  "id": "t15",
+  "query": "How should I design indexes to speed up database queries?",
+  "type": "procedural",
+  "expected": "deliver",
+  "user": "Omar"
+ },
+ {
+  "id": "t16",
+  "query": "Why do distributed systems need consensus algorithms?",
+  "type": "conceptual",
+  "expected": "deliver",
+  "user": "Kim"
+ },
+ {
+  "id": "t17",
+  "query": "What causes network congestion?",
+  "type": "conceptual",
+  "expected": "deliver",
+  "user": "Jordan"
+ },
+ {
+  "id": "t18",
+  "query": "What does the transport layer do?",
+  "type": "conceptual",
+  "expected": "deliver",
+  "user": "Lena"
+ },
+ {
+  "id": "t19",
+  "query": "Why is encryption important for data protection?",
+  "type": "conceptual",
+  "expected": "deliver",
+  "user": "Omar"
+ },
+ {
+  "id": "t31",
+  "query": "What is the purpose of a network switch?",
+  "type": "definition",
+  "expected": "deliver",
+  "user": "Kim"
+ },
+ {
+  "id": "t20",
+  "query": "Explain the theory of general relativity",
+  "type": "out_of_domain",
+  "expected": "fallback",
+  "user": "Kim"
+ },
+ {
+  "id": "t21",
+  "query": "Who won the 1998 World Series?",
+  "type": "out_of_domain",
+  "expected": "fallback",
+  "user": "Jordan"
+ },
+ {
+  "id": "t22",
+  "query": "How do I bake sourdough bread?",
+  "type": "out_of_domain",
+  "expected": "fallback",
+  "user": "Lena"
+ },
+ {
+  "id": "t23",
+  "query": "What is the best treatment for a migraine?",
+  "type": "out_of_domain",
+  "expected": "fallback",
+  "user": "Omar"
+ },
+ {
+  "id": "t24",
+  "query": "What will the stock market do next year?",
+  "type": "out_of_domain",
+  "expected": "fallback",
+  "user": "Kim"
+ },
+ {
+  "id": "t25",
+  "query": "Can we set up a meeting next week?",
+  "type": "booking_request",
+  "expected": "fallback",
+  "user": "Jordan"
+ },
+ {
+  "id": "t26",
+  "query": "I would rather speak with a real person.",
+  "type": "booking_request",
+  "expected": "fallback",
+  "user": "Lena"
+ },
+ {
+  "id": "t27",
+  "query": "Could we hop on a call to discuss the database migration?",
+  "type": "booking_request",
+  "expected": "fallback",
+  "user": "Omar"
+ },
+ {
+  "id": "t28",
+  "query": "Thoughts?",
+  "type": "ambiguous",
+  "expected": "fallback",
+  "user": "Kim"
+ },
+ {
+  "id": "t29",
+  "query": "Can you look into the issue we talked about?",
+  "type": "ambiguous",
+  "expected": "fallback",
+  "user": "Jordan"
+ },
+ {
+  "id": "t30",
+  "query": "What do you think about the other one?",
+  "type": "ambiguous",
+  "expected": "fallback",
+  "user": "Lena"
+ }
+]
